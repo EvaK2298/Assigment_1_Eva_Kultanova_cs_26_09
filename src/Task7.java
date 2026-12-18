@@ -15,9 +15,13 @@ public class Task7 {
             return;
         }
 
-        String next = current.isEmpty()
-                ? String.valueOf(candidate)
-                : current + " + " + candidate;
+        String next;
+
+        if (current.isEmpty()) {
+            next = String.valueOf(candidate);
+        } else {
+            next = current + " + " + candidate;
+        }
 
         generatePartitions(
                 remaining - candidate,
@@ -35,7 +39,7 @@ public class Task7 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Enter n: ");
+        System.out.println("Enter n:");
         int n = sc.nextInt();
 
         if (n <= 0) {
@@ -45,7 +49,6 @@ public class Task7 {
         }
 
         int[] calls = {0};
-
 
         generatePartitions(n, n, "", calls);
 

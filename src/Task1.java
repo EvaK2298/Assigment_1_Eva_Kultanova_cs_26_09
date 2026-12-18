@@ -1,37 +1,38 @@
-
 import java.util.Scanner;
+
 public class Task1 {
 
-    public static int digitSum(int n, int base, int[] calls) {
+    public static int digitSum(long n, int b, int[] calls) {
         calls[0]++;
 
         if (n == 0) {
             return 0;
-
         }
 
-        return (n % base) + digitSum(n / base, base, calls);
+        return (int)(n % b) + digitSum(n / b, b, calls);
     }
 
     public static void main(String[] args) {
-        System.out.println("Enter the number: ");
         Scanner sc = new Scanner(System.in);
 
-        int number = sc.nextInt();
+        System.out.println("Enter number and base (10 or 2):");
+
+        long n = sc.nextLong();
+        int b = sc.nextInt();
 
         int[] calls = {0};
 
-        System.out.println("The result in base 10 is " +
-                digitSum(number, 10, calls));
-        System.out.println("Function calls: " + calls[0]);
+        if (b != 2 && b != 10) {
+            System.out.println("Invalid base");
+        } else {
+            long number = Math.abs(n);
 
-        calls[0] = 0;
+            int result = digitSum(number, b, calls);
 
-        System.out.println("The result in base 2 is " +
-                digitSum(number, 2, calls));
-        System.out.println("Function calls: " + calls[0]);
+            System.out.println("Sum of digits: " + result);
+            System.out.println("Function calls: " + calls[0]);
+        }
 
         sc.close();
     }
 }
-
